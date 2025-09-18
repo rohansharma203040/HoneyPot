@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniShop - Home</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">MiniShop</div>
+    </div>
+    <div class="nav-center">
+      <input id="search" placeholder="Search for products...">
+      <button class="search-btn">🔍</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-item">Hello, Sign in</div>
+      <div class="nav-item">
+        <a href="{{ url_for('payment_page') }}">
+          Cart 🛒 (<span id="cart-count">0</span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category bar -->
+  <nav class="category-bar">
+    <a href="#">All</a>
+    <a href="#">Electronics</a>
+    <a href="#">Clothing</a>
+    <a href="#">Shoes</a>
+    <a href="#">Accessories</a>
+  </nav>
+
+  <!-- Product Grid -->
+  <main class="container">
+    <h2 style="margin:8px 0">Top Deals</h2>
+    <section class="product-list">
+      <div class="product" data-id="1" data-price="499">
+        <img src="static/images/Screenshot 2025-09-12 at 15-37-13 smartphones - Google Search.png" alt="Product 1" />
+        <h3>Smart Phones</h3>
+        <p>₹54999</p>
+        <button onclick="addToCart(1)">Add to Cart</button>
+      </div>
+      <div class="product" data-id="2" data-price="999">
+        <img src="static/images/16in-laptops-c.webp" alt="Product 2" />
+        <h3>Laptop</h3>
+        <p>₹69999</p>
+        <button onclick="addToCart(2)">Add to Cart</button>
+      </div>
+      <div class="product" data-id="3" data-price="1499">
+        <img src="static/images/red-lipstick-close-up-on-pink-background.webp" alt="Product 3" />
+        <h3>Makeup</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart(3)">Add to Cart</button>
+      </div>
+      <div class="product" data-id="3" data-price="1499">
+        <img src="static/images/ai-generated-8702726_640.webp" alt="Product 3" />
+        <h3>Clothes</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart(3)">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="static/script.js"></script>
+</body>
+</html>

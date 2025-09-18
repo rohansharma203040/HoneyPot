@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart - MiniShop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* small amount of page-specific styling to make the two panels look nice */
+    .checkout-wrapper {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      flex: 1 1 320px; /* responsive */
+    }
+    .panel h4 { margin-top: 0; margin-bottom: 12px; }
+    .form-row { margin-bottom: 10px; }
+    .form-row input, .form-row textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .totals-box {
+      margin-top: 16px;
+      background: #fafafa;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .btn-primary {
+      background:#007bff; color:#fff; border:none; padding:10px 14px; border-radius:6px; cursor:pointer;
+    }
+    .btn-primary:hover { opacity:0.95; }
+    @media (max-width: 800px) {
+      .checkout-wrapper { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="{{ url_for('shop_page') }}" class="logo">MiniShop</a>
+    </div>
+    <div class="nav-center">
+      <input placeholder="Search..."><button class="search-btn">🔍</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-item">Hello, Sign in</div>
+      <div class="nav-item">
+        Cart 🛒 (<span id="cart-count">0</span>)
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-list" class="cart-list"></div>
+
+    <div class="totals-box">
+      <div><strong>Subtotal:</strong> <span id="cart-subtotal">₹0.00</span></div>
+      <div><strong>Tax (5%):</strong> <span id="cart-tax">₹0.00</span></div>
+      <div class="grand"><strong>Total:</strong> <span id="cart-total">₹0.00</span></div>
+    </div>
+
+    <!-- single form that contains two separate panels -->
+    <form action="{{ url_for('payment_page') }}" method="POST" class="checkout-form" style="margin-top:18px;">
+      <div class="checkout-wrapper">
+
+        <!-- Payment Details panel -->
+        <div class="panel" id="payment-panel" aria-labelledby="payment-heading">
+          <h4 id="payment-heading">Payment Details</h4>
+
+          <div class="form-row">
+            <label for="card_name">Name on card</label>
+            <input id="card_name" name="card_name" type="text" placeholder="Name on card" required />
+          </div>
+
+          <div class="form-row">
+            <label for="card_number">Card number</label>
+            <input id="card_number" name="card_number" type="text" placeholder="1234 5678 9012 3456" inputmode="numeric" required />
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <div style="flex:1" class="form-row">
+              <label for="expiry">Expiry (MM/YY)</label>
+              <input id="expiry" name="expiry" type="text" placeholder="MM/YY" required />
+            </div>
+            <div style="width:120px" class="form-row">
+              <label for="cvv">CVV</label>
+              <input id="cvv" name="cvv" type="text" placeholder="123" inputmode="numeric" required />
+            </div>
+          </div>
+
+          <!-- optional fake API key honeytoken field (example hidden) -->
+          <input type="hidden" name="honeypot_api_key" value="{{ honeypot_api_key if honeypot_api_key is defined else '' }}">
+
+        </div>
+
+        <!-- Shipping / Customer Details panel -->
+        <div class="panel" id="shipping-panel" aria-labelledby="shipping-heading">
+          <h4 id="shipping-heading">Shipping & Contact</h4>
+
+          <div class="form-row">
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name" type="text" placeholder="Full name" required />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-row">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" placeholder="Street, City, State, PIN" required></textarea>
+          </div>
+
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn-primary">Pay & Place Order</button>
+          </div>
+        </div>
+      </div> <!-- .checkout-wrapper -->
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
