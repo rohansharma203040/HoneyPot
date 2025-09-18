@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from email.mime.text import MIMEText
 import smtplib
 from flask import Flask, request, make_response, render_template, redirect, url_for
+from api import ALERT_RECEIVER_MAIL, SMTP_SENDER_EMAIL, SMTP_SENDER_PASSWORD
 
 
 # -------------------------
@@ -13,9 +14,9 @@ WINDOW_MINUTES = 5
 ATTEMPT_THRESHOLD = 3   # Allow login on 4th attempt
 LOG_FILE = 'logs/honeypot_log.txt'
 
-ALERT_RECEIVER = "rohansharma203040@gmail.com"
-SMTP_EMAIL = "sharma.rohan206603@gmail.com"   # Gmail sender
-SMTP_PASSWORD = "ujskcvstdaxppihe"            # Gmail App password
+ALERT_RECEIVER = ALERT_RECEIVER_MAIL
+SMTP_EMAIL = SMTP_SENDER_EMAIL                # Gmail sender
+SMTP_PASSWORD = SMTP_SENDER_PASSWORD            # Gmail App password
 
 if not os.path.exists("logs"):
     os.makedirs("logs")
